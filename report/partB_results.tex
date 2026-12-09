@@ -1,0 +1,115 @@
+\subsection*{(a) Fidelity to the teacher}
+Fidelity is measured on held-out inputs at three levels, none of which uses the true labels: the
+\emph{function} ($R^2$ between student and teacher logits), the \emph{decision} (label agreement and
+Cohen's $\kappa$, which corrects agreement for the 85\% majority class of Musk) and the
+\emph{probability} (mean absolute difference). Accuracy and AUC against the true labels quantify
+what is lost with respect to the task. Table~\ref{tab:fid} reports means over five seeds.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\caption{Fidelity (to the teacher) and predictive performance (true labels), mean$_{\pm\text{std}}$ over
+5 seeds. ``\#$f_u$'': number of 1-D/2-D component functions. ``real only'': distilled on the real
+training inputs without synthetic transfer points.}\label{tab:fid}
+\begin{tabular}{@{}lcccccc@{\hspace{10pt}}c@{}}
+\toprule
+& & \multicolumn{4}{c}{fidelity to teacher} & \multicolumn{2}{c}{true labels}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Student & \#$f_u$ & $R^2$ (logit) & agreement & $\kappa$ & MAE($p$) & accuracy & AUC\\
+\midrule
+\tabinput{../tables/fidelity.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{MAGIC.} Both students reproduce the teacher closely: FID_MAGIC_TEXT
+\textbf{Musk.} FID_MUSK_TEXT
+
+\subsection*{(b) Interpretability versus fidelity}
+Interpretability is quantified by what a reader must inspect: the number of non-zero component
+functions $f_u$ (one curve per main effect, one surface per pair). Complexity is varied along the
+LARS path and the HDMR order for PCE, and through the number of features and of pairwise terms for
+EBM (Fig.~\ref{fig:trade}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figures/fig_tradeoff.pdf}
+\caption{Fidelity on held-out data (Musk: unseen molecules) against the number of component
+functions (seed 0). PCE curves are upper envelopes of the nested LARS path (degree 5).}\label{fig:trade}
+\end{figure}
+
+TRADE_TEXT
+
+\subsection*{(c) Do the explanations agree?}
+Three global importance vectors are compared: analytical total Sobol' indices of the PCE-HDMR
+student, term importances of the EBM student and mean $|\mathrm{SHAP}|$ of the teacher
+(Fig.~\ref{fig:imp}, Table~\ref{tab:agree}), with rank correlations and top-$k$ overlap as
+in~\cite{krishna2024}. Since agreement is not correctness, three further checks are added: stability
+over 80\% subsamples of the transfer set, a perturbation test on the teacher, and a Monte-Carlo
+reference for the Sobol' indices.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figures/fig_importance.pdf}
+\caption{Normalised global importance (seed 0). Variance shares (Sobol') are more concentrated than
+mean absolute contributions by construction; ranks are the comparable quantity.}\label{fig:imp}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{minipage}[t]{0.52\textwidth}
+\centering
+\caption{Agreement of global feature rankings (5 seeds) and stability under resampling (seed 0).
+$J@k$: Jaccard overlap of the top-$k$ sets ($k=3,5$ on MAGIC; $10,20$ on Musk).}\label{tab:agree}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& Pair & Spearman & Kendall & $J@k_1$ & $J@k_2$\\
+\midrule
+\tabinput{../tables/agreement_compact.tex}
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\centering
+\caption{PCE-HDMR distilled at swap probability $q$ (seed 0). $R^2_{\text{data}}$/$R^2_{\text{ind}}$: fidelity
+on real test inputs / under independent inputs. Last columns: analytical $S^T$ vs.\ the teacher's
+Monte-Carlo $S^T$.}\label{tab:dep}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& $q$ & $R^2_{\text{data}}$ & $R^2_{\text{ind}}$ & $\frac{\sum c_\alpha^2}{\mathrm{Var}_{\text{data}}}$ & $\rho$ & $J@k_2$\\
+\midrule
+\tabinput{../tables/dependence_compact.tex}
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+AGREE_TEXT
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figures/fig_tests.pdf}
+\caption{Left: perturbation test on the teacher (jointly permuting the top-$k$ features of each
+ranking; higher is better at small $k$). Right: main effects of the two most important MAGIC
+features according to the three explanations (seed 0).}\label{fig:tests}
+\end{figure}
+
+DEP_TEXT
+
+\subsection*{(d) Two controls: a smooth teacher, and no teacher}
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.4pt}
+\caption{Controls on the held-out test set (5 seeds). Left: fidelity of the students to the tree teacher and
+to an MLP teacher. Right: accuracy / AUC against the true labels of students distilled from each teacher and
+of the same model classes trained directly on the labels.}\label{tab:extra}
+\begin{tabular}{@{}lcccc@{\hspace{9pt}}ccc@{}}
+\toprule
+& \multicolumn{2}{c}{fidelity to XGBoost} & \multicolumn{2}{c}{fidelity to MLP} & \multicolumn{3}{c}{true labels: accuracy / AUC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Student & $R^2$ & $\kappa$ & $R^2$ & $\kappa$ & distilled (XGBoost) & distilled (MLP) & trained on labels\\
+\midrule
+\tabinput{../tables/extra.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+EXTRA_TEXT
+
+\subsection*{Where the students fail, and why}
+FAIL_TEXT

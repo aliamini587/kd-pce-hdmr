@@ -1,0 +1,64 @@
+\section*{Part B --- Implementation and Experiments}
+
+\subsection*{B1. Datasets}
+\textbf{MAGIC Gamma Telescope}~\cite{bock2004} (OpenML~1120~\cite{vanschoren2014}; UCI, doi:10.24432/C52C8B):
+19{,}020 simulated Cherenkov-telescope events, 10 continuous image parameters, gamma (65\%) vs.\ hadron.
+\textbf{Musk~v2}~\cite{dietterich1997} (OpenML~1116; UCI, doi:10.24432/C51608): 6{,}598 conformations of
+102 molecules, 166 integer-valued shape descriptors, musk (15\%) vs.\ non-musk.
+They were chosen as opposite regimes for a polynomial, variance-based student. MAGIC is the
+favourable case: few, continuous, physically meaningful inputs, a strongly non-linear decision
+function, and all $\binom{10}{2}=45$ pairwise terms can be enumerated. Musk is a stress test on three
+counts: $\binom{166}{2}=13{,}695$ candidate pairs, blocks of strongly correlated descriptors (which
+violates the independence assumption behind Sobol' indices), and grouped samples.
+Both are split 60/20/20 into train/validation/test, stratified, over five seeds. Musk is split
+\emph{by molecule}: a random split puts conformations of one molecule on both sides and inflates
+every number (teacher accuracy 0.97 on held-out conformations of training molecules against 0.89
+on unseen molecules, Table~\ref{tab:fid}). To expose this
+effect instead of hiding it, 20\% of the conformations of the \emph{training} molecules are also
+held out, so that on Musk every quantity is reported twice: on seen molecules (in distribution)
+and on unseen molecules (shifted).
+
+\subsection*{B2. Teacher, transfer set and the two students}
+\textbf{Teacher.} Gradient-boosted trees (XGBoost~\cite{chen2016}; depth 6, learning rate 0.05,
+row/column subsampling 0.8, early stopping on validation log-loss; for Musk learning rate 0.03 and
+column subsampling 0.2, chosen on validation log-loss from a small grid). Boosted trees are a standard
+strong model for tabular data of this size and admit an exact post-hoc explainer. The
+teacher is then frozen and only its logit $z_T(x)$ is used.
+\textbf{Transfer set.} The teacher can label any input, so the students are not limited to the
+teacher's training points. Following~\cite{bucilua2006} (and, for HDMR, the classifier-labelled
+auxiliary set of~\cite{taskin2017}), the real training inputs are completed to
+$N_T=20{,}000$ points with synthetic ones: a real row in which each feature is replaced, with
+probability $q=0.2$, by an independent draw from its empirical marginal. $q$ interpolates between
+the data manifold ($q=0$) and the product of the marginals ($q=1$), which is the measure under
+which Sobol' indices are defined; its effect is studied explicitly below. Both students regress
+$z_T$ (logit matching) on this set; model size is selected on validation inputs labelled by the
+teacher, never on true labels.
+
+\textbf{Student 1: sparse PCE organised as HDMR} (the object of the project;
+\cite{sudret2008,blatman2011}). (i)~Each feature is mapped to $u_j\in[-1,1]$ by its empirical
+mid-distribution function, so polynomials are never evaluated outside their domain. (ii)~Legendre
+polynomials of $u_j$ up to degree 5 are re-orthonormalised against the empirical marginal (a
+data-driven basis in the sense of~\cite{oladyshkin2012}; exact also for the tied, integer-valued
+Musk features). (iii)~The candidate basis contains all univariate terms and all bivariate tensor
+products of total degree $\le 5$, \ie{} an HDMR truncated at order 2 (500 candidates on MAGIC). On
+Musk the bivariate terms are restricted to the 30 features with the largest first-order variance
+(heredity), giving 5{,}180 candidates. (iv)~Least-angle regression orders the candidates and nested
+least-squares fits are scored (hybrid LARS~\cite{blatman2011}); at most 400 basis functions are
+kept. (v)~With $f(x)\approx c_0+\sum_{\alpha}c_\alpha\Psi_\alpha(x)$, the component functions are
+$f_u=\sum_{\mathrm{supp}(\alpha)=u}c_\alpha\Psi_\alpha$ and the Sobol' indices follow without any
+sampling: $S_u=\sum_{\mathrm{supp}(\alpha)=u}c_\alpha^2/\sum_{\alpha}c_\alpha^2$ and
+$S_j^{T}=\sum_{u\ni j}S_u$.
+\textbf{Student 2: Explainable Boosting Machine} (GA$^2$M~\cite{lou2013}) used as a mimic model as
+in Distill-and-Compare~\cite{tan2018}: all main effects plus 20 automatically selected pairwise
+terms, with piecewise-constant shape functions. Its global importance is the mean absolute
+contribution of each term, a pairwise term being shared equally between its two features.
+
+\textbf{Why these two.} Both are second-order truncations of the same functional decomposition, so
+their explanations are commensurable term by term ($f_j$, $f_{ij}$, a global index per feature) and
+with SHAP main effects. They differ in exactly the two design choices the project asks about: the
+function class (global polynomials vs.\ local step functions) and the origin of the indices
+(analytical from coefficients vs.\ empirical from term outputs). EBM is also the strongest
+transparent mimic in the distillation-for-auditing literature, so it sets the bar that a PCE student
+must be compared with.
+\textbf{Post-hoc explainer.} Exact TreeSHAP~\cite{lundberg2020} on the teacher's logit; global
+importance is the mean $|\mathrm{SHAP}|$ over test points.

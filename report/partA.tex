@@ -1,0 +1,150 @@
+\section*{Part A --- Literature Review}
+\addcontentsline{toc}{section}{Part A}
+
+\paragraph{From compression to transparent students.}
+The idea under study joins two lines of work that developed apart. The first is model
+compression: Buciluǎ et al.~\cite{bucilua2006} showed that a large ensemble can be replaced by a
+single small network trained on the ensemble's own outputs, provided the \emph{transfer set} is
+enlarged with synthetic, teacher-labelled inputs; knowledge distillation (KD) later generalised this
+to soft targets and a wide family of teacher--student schemes~\cite{gou2021}. In almost all of this
+literature the student is another black box and the goal is accuracy per parameter. Stanton et
+al.~\cite{stanton2021} changed the question from ``does the student generalise?'' to ``does the
+student \emph{match the teacher}?'' and found that fidelity is often low even when the student has
+enough capacity, and that it depends strongly on the distillation data. This distinction is central
+here: an explanation read off a student is an explanation of the teacher only to the extent that
+fidelity holds, and only on the input region where it holds.
+The second line argues that explanations should come from the model itself. Rudin~\cite{rudin2019}
+rejects post-hoc explanation of black boxes for high-stakes decisions, and the follow-up survey
+lists sparse, constrained generalized additive models among its grand challenges~\cite{rudin2022}. Distillation
+into a \emph{transparent} student sits between the two positions. Tan et al.~\cite{tan2018} distil
+black-box risk scores into a GA$^2$M~\cite{lou2013} and audit the black box by comparing this mimic
+with a model trained on the true outcomes; GAMI-Net~\cite{yang2021} builds sparsity, heredity and
+marginal clarity into a neural additive architecture. Local surrogates such as
+LIME~\cite{ribeiro2016} follow the same logic one prediction at a time, at the cost of a new
+surrogate, and a new sampling distribution, per query. However, Chang et al.~\cite{chang2021} show
+that different GAM learners fitted to the \emph{same} data can tell different stories, so the
+inductive bias of the student is part of the explanation; a transparent form does not by itself
+make the explanation trustworthy.
+
+\paragraph{One decomposition, several estimators.}
+What makes these students readable is a shared mathematical object: the hierarchical expansion
+$f=f_0+\sum_j f_j+\sum_{i<j}f_{ij}+\dots$, known as the Sobol'--Hoeffding or functional ANOVA
+decomposition in statistics~\cite{sobol2001} and as HDMR in computational
+chemistry~\cite{rabitz1999}. Sobol'~\cite{sobol2001} uses it to \emph{define} variance-based
+sensitivity indices; Rabitz and Al{\i}\c{s}~\cite{rabitz1999} use it to \emph{approximate}
+high-dimensional functions, on the empirical observation that low-order terms usually suffice.
+Ta\c{s}k{\i}n et al.~\cite{taskin2017} carry the HDMR indices into machine learning: the feature space
+is filled with an auxiliary quasi-random sample, a $k$-NN classifier labels it, and a first-order HDMR
+in Legendre polynomials fitted to these labels yields sensitivity indices that rank hyperspectral
+bands. As the authors note, the HDMR thereby ``practically learns the $k$-NN'', which makes this an
+early instance of distilling a classifier into a decomposable surrogate, restricted to first order and
+to uniform sampling of the unit hypercube. \cite{taskin2022} removes the labels altogether and applies
+the same first-order indices to a graph-embedding map. The first paper names second-order terms, the
+second feature correlations, as future work. A GA$^2$M is exactly a second-order
+HDMR with non-parametric components, but its terms are identifiable only after
+``purification''~\cite{lengerich2020}, i.e.\ after enforcing the fANOVA constraints with respect to
+the data distribution. Polynomial chaos expansions (PCE) estimate the same decomposition
+parametrically: because the basis is orthonormal, every Sobol' index is a ratio of sums of squared
+coefficients~\cite{sudret2008}, and sparse solvers based on least-angle regression made the approach
+feasible in tens of dimensions~\cite{blatman2011,luthen2021}. Torre et al.~\cite{torre2019} go
+further and treat PCE as a purely data-driven regressor whose accuracy is comparable to that of neural
+networks on small data sets, with input dependence handled through copulas, and data-driven (``arbitrary'')
+bases remove the need for a parametric input model~\cite{oladyshkin2012}. Post-hoc attribution
+belongs to the same family: Owen~\cite{owen2014} shows that the Shapley value of the variance game
+lies between the first-order and total Sobol' indices, and Bordt and von
+Luxburg~\cite{bordt2023} prove that Shapley values of order $n$ recover a GAM with interactions up to
+order $n$. Palar et al.~\cite{palar2023} close the loop in the other direction and compute SHAP
+values for a PCE surrogate. SHAP~\cite{lundberg2020}, GA$^2$M and PCE-HDMR are therefore not three
+unrelated explanations but three estimators of closely related decompositions, with different
+function classes (trees, step functions, polynomials) and, critically, different reference
+distributions. What the literature lacks is the combination proposed in this project: a PCE-HDMR
+used as the \emph{distillation target} of a black-box classifier, with its analytical indices
+evaluated as explanations of the teacher.
+
+\paragraph{Dependent inputs: where the estimators part ways.}
+All closed-form results above assume independent inputs. Real tabular features are dependent, and
+the sensitivity-analysis literature has answered in three incompatible ways. Hooker~\cite{hooker2007}
+and Chastaing et al.~\cite{chastaing2012} keep the decomposition unique by replacing orthogonality
+with hierarchical orthogonality under the joint density, which requires that density. Li et
+al.~\cite{li2010} keep ordinary HDMR components and split each index into a structural and a
+correlative part, which can be negative and is no longer a share of variance. Mara and
+Becker~\cite{mara2021} derive PCE-based estimators of indices for dependent inputs, and Shapley
+effects~\cite{song2016,iooss2019} avoid the split altogether by allocating interaction and
+correlation jointly, but lose the closed form and the hierarchical reading. The XAI literature met
+the same fork under other names: conditional versus marginal value functions in
+SHAP~\cite{aas2021,lundberg2020}, and the finding that permutation-based importance and partial
+dependence extrapolate to regions without data when features are correlated~\cite{hooker2021},
+the problem that accumulated local effects were designed to avoid~\cite{apley2020}. Razavi et
+al.~\cite{razavi2021} identify machine learning as a frontier for sensitivity analysis, and these
+questions are unresolved on both sides.
+
+\paragraph{Evaluating explanations.}
+Without ground truth, explanation quality is assessed through proxies. Nauta et
+al.~\cite{nauta2023} organise them into twelve properties, of which correctness (faithfulness to the
+model), consistency, continuity (stability) and compactness are among those that can be
+quantified without user studies. For a distilled student, correctness factorises: the analytical indices are exact
+for the student, so the only error is the student--teacher gap, which is the quantity
+of~\cite{stanton2021}. Krishna et al.~\cite{krishna2024} show that popular post-hoc explainers
+frequently disagree on top-$k$ features and ranks, and that practitioners have no principled way to
+arbitrate; agreement is thus evidence of robustness but not of correctness. Slack et
+al.~\cite{slack2020} show that perturbation-based explainers can be fooled because they query the
+model off the data manifold, and Molnar et al.~\cite{molnar2022} list ignored feature dependence,
+ignored interactions and the interpretation of poorly generalising models among the common pitfalls. Perturbation
+(deletion) tests inherit the off-manifold problem of~\cite{hooker2021}. The consequence for this
+project is that no single metric is sufficient: fidelity, agreement across independent estimators,
+stability under resampling and a perturbation test on the teacher each rule out a different failure.
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}
+\caption{Key studies compared on the criteria that matter for the project. ``Explains a black box'':
+is the transparent object fitted to a trained model's output rather than to data? ``Dep.'': are dependent
+inputs treated?}\label{tab:lit}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.25cm}cc>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Functional form & \shortstack{Interaction\\order} & \shortstack{Explains a\\black box} & Global importance & Dep. & How explanation quality is assessed\\
+\midrule
+Buciluǎ et al.\ \cite{bucilua2006} & neural network & any & mimic only & none & -- & not assessed (accuracy of the mimic)\\
+Stanton et al.\ \cite{stanton2021} & neural network & any & mimic only & none & -- & student--teacher agreement, KL\\
+Tan et al.\ \cite{tan2018} & GA$^2$M (step functions) & $\le 2$ & yes & term-wise shape functions & no & fidelity; mimic vs.\ outcome model\\
+Lou et al.\ \cite{lou2013}; Lengerich et al.\ \cite{lengerich2020} & GA$^2$M, purified & $\le 2$ & no & term-wise, fANOVA-identified & partly & accuracy; identifiability argument\\
+Chang et al.\ \cite{chang2021} & several GAM learners & 1 & no & shape functions & discussed & consistency across learners\\
+Sudret \cite{sudret2008} & full PCE & by degree & simulator & analytical Sobol' & no & error vs.\ Monte-Carlo indices\\
+Blatman \& Sudret \cite{blatman2011} & sparse PCE (LARS) & by degree & simulator & analytical Sobol' & no & leave-one-out surrogate error\\
+Torre et al.\ \cite{torre2019} & sparse PCE on data & by degree & no & not the focus & copula & predictive accuracy\\
+Li et al.\ \cite{li2010} & RS-HDMR & $\le 2$--3 & simulator & structural + correlative & yes & analytical test functions\\
+Mara \& Becker \cite{mara2021} & PCE & by degree & simulator & indices for dependent inputs & yes & analytical test functions\\
+Ta\c{s}k{\i}n et al.\ \cite{taskin2017} & first-order HDMR of $k$-NN labels & 1 & $k$-NN proxy & first-order indices & no & toy functions with known indices; accuracy and stability of selected features\\
+Lundberg et al.\ \cite{lundberg2020} & tree ensemble (post hoc) & any & yes & mean $|\mathrm{SHAP}|$ & value-function choice & axioms; case studies\\
+Bordt \& von Luxburg \cite{bordt2023} & order-$n$ GAM of $f$ & $\le n$ & yes & -- & value-function choice & theoretical equivalence\\
+Krishna et al.\ \cite{krishna2024} & post-hoc explainers & -- & yes & -- & -- & rank / top-$k$ agreement, user study\\
+\midrule
+This work (Part B) & sparse PCE-HDMR, EBM & $\le 2$ (3) & yes & analytical Sobol', term-wise & measured & fidelity, cross-method agreement, stability, perturbation test, Monte-Carlo reference\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Open problem 1: which input measure should a decomposable student be distilled under?}
+Analytical Sobol' indices are exact only under the product of the marginals, whereas fidelity is
+wanted on the data manifold. The dependence-aware alternatives either need (an estimate of) the joint
+density or an explicit dependence model \cite{hooker2007,chastaing2012,mara2021}, return signed quantities that
+are not variance shares \cite{li2010}, or give up the closed form \cite{song2016,iooss2019}; none was
+designed for a few thousand samples in 100+ dimensions with an unknown copula. On the KD side the
+transfer distribution is known to control fidelity \cite{bucilua2006,stanton2021}, and
+\cite{taskin2017} already fit an HDMR to a uniformly sampled, classifier-labelled auxiliary set, but
+the effect of this choice on the \emph{explanation} extracted from the student has not been studied: a student distilled on
+independent synthetic inputs has exact indices for a teacher that is being queried off-manifold
+\cite{hooker2021,slack2020}, and a student distilled on real inputs is faithful where it matters
+but its coefficients no longer partition the variance. No existing work characterises this
+trade-off or offers indices that are simultaneously analytical, non-negative and on-manifold.
+
+\paragraph{Open problem 2: from fidelity to guarantees on the explanation.}
+PCE theory bounds the surrogate's mean-square error (e.g.\ by the leave-one-out
+error~\cite{blatman2011}), and evaluation frameworks measure agreement between
+explanations~\cite{krishna2024,nauta2023}; neither tells how a fidelity of, say, $R^2=0.95$
+translates into uncertainty on a Sobol' index or on a feature ranking of the \emph{teacher}. The
+residual 5\% may be exactly the high-order, non-smooth structure of a tree ensemble that a
+low-order student cannot represent, and \cite{chang2021} shows that equally accurate transparent
+models can disagree. Error bounds exist for the indices of the surrogate, not for their distance to
+the teacher's, and they assume i.i.d.\ samples and independent inputs; they are silent under
+grouped data, distribution shift and heredity-based screening in high dimension. A
+fidelity-conditional uncertainty statement for distilled explanations is missing.

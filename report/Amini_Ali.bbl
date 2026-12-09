@@ -1,0 +1,345 @@
+\begin{thebibliography}{44}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bucilu\v{a} et~al.(2006)Bucilu\v{a}, Caruana, and
+  Niculescu-Mizil]{bucilua2006}
+Cristian Bucilu\v{a}, Rich Caruana, and Alexandru Niculescu-Mizil.
+\newblock Model compression.
+\newblock In \emph{Proc. 12th ACM SIGKDD Int. Conf. Knowledge Discovery and
+  Data Mining}, pages 535--541, 2006.
+\newblock \doi{10.1145/1150402.1150464}.
+
+\bibitem[Gou et~al.(2021)Gou, Yu, Maybank, and Tao]{gou2021}
+Jianping Gou, Baosheng Yu, Stephen~J. Maybank, and Dacheng Tao.
+\newblock Knowledge distillation: A survey.
+\newblock \emph{Int. J. Comput. Vis.}, 129:\penalty0 1789--1819, 2021.
+\newblock \doi{10.1007/s11263-021-01453-z}.
+
+\bibitem[Stanton et~al.(2021)Stanton, Izmailov, Kirichenko, Alemi, and
+  Wilson]{stanton2021}
+Samuel Stanton, Pavel Izmailov, Polina Kirichenko, Alexander~A. Alemi, and
+  Andrew~G. Wilson.
+\newblock Does knowledge distillation really work?
+\newblock In \emph{Advances in Neural Information Processing Systems 34}, 2021.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2021/hash/376c6b9ff3bedbbea56751a84fffc10c-Abstract.html}.
+
+\bibitem[Rudin(2019)]{rudin2019}
+Cynthia Rudin.
+\newblock Stop explaining black box machine learning models for high stakes
+  decisions and use interpretable models instead.
+\newblock \emph{Nat. Mach. Intell.}, 1:\penalty0 206--215, 2019.
+\newblock \doi{10.1038/s42256-019-0048-x}.
+
+\bibitem[Rudin et~al.(2022)Rudin, Chen, Chen, Huang, Semenova, and
+  Zhong]{rudin2022}
+Cynthia Rudin, Chaofan Chen, Zhi Chen, Haiyang Huang, Lesia Semenova, and Chudi
+  Zhong.
+\newblock Interpretable machine learning: Fundamental principles and 10 grand
+  challenges.
+\newblock \emph{Stat. Surv.}, 16:\penalty0 1--85, 2022.
+\newblock \doi{10.1214/21-SS133}.
+
+\bibitem[Tan et~al.(2018)Tan, Caruana, Hooker, and Lou]{tan2018}
+Sarah Tan, Rich Caruana, Giles Hooker, and Yin Lou.
+\newblock Distill-and-compare: Auditing black-box models using transparent
+  model distillation.
+\newblock In \emph{Proc. AAAI/ACM Conf. AI, Ethics, and Society}, pages
+  303--310, 2018.
+\newblock \doi{10.1145/3278721.3278725}.
+
+\bibitem[Lou et~al.(2013)Lou, Caruana, Gehrke, and Hooker]{lou2013}
+Yin Lou, Rich Caruana, Johannes Gehrke, and Giles Hooker.
+\newblock Accurate intelligible models with pairwise interactions.
+\newblock In \emph{Proc. 19th ACM SIGKDD Int. Conf. Knowledge Discovery and
+  Data Mining}, pages 623--631, 2013.
+\newblock \doi{10.1145/2487575.2487579}.
+
+\bibitem[Yang et~al.(2021)Yang, Zhang, and Sudjianto]{yang2021}
+Zebin Yang, Aijun Zhang, and Agus Sudjianto.
+\newblock {GAMI-Net}: An explainable neural network based on generalized
+  additive models with structured interactions.
+\newblock \emph{Pattern Recognit.}, 120:\penalty0 108192, 2021.
+\newblock \doi{10.1016/j.patcog.2021.108192}.
+
+\bibitem[Ribeiro et~al.(2016)Ribeiro, Singh, and Guestrin]{ribeiro2016}
+Marco~Tulio Ribeiro, Sameer Singh, and Carlos Guestrin.
+\newblock ``{W}hy should {I} trust you?'': Explaining the predictions of any
+  classifier.
+\newblock In \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and
+  Data Mining}, pages 1135--1144, 2016.
+\newblock \doi{10.1145/2939672.2939778}.
+
+\bibitem[Chang et~al.(2021)Chang, Tan, Lengerich, Goldenberg, and
+  Caruana]{chang2021}
+Chun-Hao Chang, Sarah Tan, Ben Lengerich, Anna Goldenberg, and Rich Caruana.
+\newblock How interpretable and trustworthy are {GAMs}?
+\newblock In \emph{Proc. 27th ACM SIGKDD Conf. Knowledge Discovery and Data
+  Mining}, pages 95--105, 2021.
+\newblock \doi{10.1145/3447548.3467453}.
+
+\bibitem[Sobol'(2001)]{sobol2001}
+Ilya~M. Sobol'.
+\newblock Global sensitivity indices for nonlinear mathematical models and
+  their {M}onte {C}arlo estimates.
+\newblock \emph{Math. Comput. Simul.}, 55:\penalty0 271--280, 2001.
+\newblock \doi{10.1016/S0378-4754(00)00270-6}.
+
+\bibitem[Rabitz and Al{\i}\c{s}(1999)]{rabitz1999}
+Herschel Rabitz and \"Omer~F. Al{\i}\c{s}.
+\newblock General foundations of high-dimensional model representations.
+\newblock \emph{J. Math. Chem.}, 25:\penalty0 197--233, 1999.
+\newblock \doi{10.1023/A:1019188517934}.
+
+\bibitem[Ta\c{s}k{\i}n et~al.(2017)Ta\c{s}k{\i}n, Kaya, and
+  Bruzzone]{taskin2017}
+G\"ul\c{s}en Ta\c{s}k{\i}n, H\"useyin Kaya, and Lorenzo Bruzzone.
+\newblock Feature selection based on high dimensional model representation for
+  hyperspectral images.
+\newblock \emph{IEEE Trans. Image Process.}, 26\penalty0 (6):\penalty0
+  2918--2928, 2017.
+\newblock \doi{10.1109/TIP.2017.2687128}.
+
+\bibitem[Ta\c{s}k{\i}n(2022)]{taskin2022}
+G\"ul\c{s}en Ta\c{s}k{\i}n.
+\newblock A feature selection method via graph embedding and global sensitivity
+  analysis.
+\newblock \emph{IEEE Geosci. Remote Sens. Lett.}, 19:\penalty0 5514305, 2022.
+\newblock \doi{10.1109/LGRS.2022.3221536}.
+
+\bibitem[Lengerich et~al.(2020)Lengerich, Tan, Chang, Hooker, and
+  Caruana]{lengerich2020}
+Benjamin Lengerich, Sarah Tan, Chun-Hao Chang, Giles Hooker, and Rich Caruana.
+\newblock Purifying interaction effects with the functional {ANOVA}: An
+  efficient algorithm for recovering identifiable additive models.
+\newblock In \emph{Proc. 23rd Int. Conf. Artificial Intelligence and
+  Statistics}, volume 108 of \emph{PMLR}, pages 2402--2412, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v108/lengerich20a.html}.
+
+\bibitem[Sudret(2008)]{sudret2008}
+Bruno Sudret.
+\newblock Global sensitivity analysis using polynomial chaos expansions.
+\newblock \emph{Reliab. Eng. Syst. Saf.}, 93:\penalty0 964--979, 2008.
+\newblock \doi{10.1016/j.ress.2007.04.002}.
+
+\bibitem[Blatman and Sudret(2011)]{blatman2011}
+G\'eraud Blatman and Bruno Sudret.
+\newblock Adaptive sparse polynomial chaos expansion based on least angle
+  regression.
+\newblock \emph{J. Comput. Phys.}, 230:\penalty0 2345--2367, 2011.
+\newblock \doi{10.1016/j.jcp.2010.12.021}.
+
+\bibitem[L\"uthen et~al.(2021)L\"uthen, Marelli, and Sudret]{luthen2021}
+Nora L\"uthen, Stefano Marelli, and Bruno Sudret.
+\newblock Sparse polynomial chaos expansions: Literature survey and benchmark.
+\newblock \emph{SIAM/ASA J. Uncertain. Quantif.}, 9:\penalty0 593--649, 2021.
+\newblock \doi{10.1137/20M1315774}.
+
+\bibitem[Torre et~al.(2019)Torre, Marelli, Embrechts, and Sudret]{torre2019}
+Emiliano Torre, Stefano Marelli, Paul Embrechts, and Bruno Sudret.
+\newblock Data-driven polynomial chaos expansion for machine learning
+  regression.
+\newblock \emph{J. Comput. Phys.}, 388:\penalty0 601--623, 2019.
+\newblock \doi{10.1016/j.jcp.2019.03.039}.
+
+\bibitem[Oladyshkin and Nowak(2012)]{oladyshkin2012}
+Sergey Oladyshkin and Wolfgang Nowak.
+\newblock Data-driven uncertainty quantification using the arbitrary polynomial
+  chaos expansion.
+\newblock \emph{Reliab. Eng. Syst. Saf.}, 106:\penalty0 179--190, 2012.
+\newblock \doi{10.1016/j.ress.2012.05.002}.
+
+\bibitem[Owen(2014)]{owen2014}
+Art~B. Owen.
+\newblock Sobol' indices and {S}hapley value.
+\newblock \emph{SIAM/ASA J. Uncertain. Quantif.}, 2:\penalty0 245--251, 2014.
+\newblock \doi{10.1137/130936233}.
+
+\bibitem[Bordt and von Luxburg(2023)]{bordt2023}
+Sebastian Bordt and Ulrike von Luxburg.
+\newblock From {S}hapley values to generalized additive models and back.
+\newblock In \emph{Proc. 26th Int. Conf. Artificial Intelligence and
+  Statistics}, volume 206 of \emph{PMLR}, pages 709--745, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v206/bordt23a.html}.
+
+\bibitem[Palar et~al.(2023)Palar, Zuhal, and Shimoyama]{palar2023}
+Pramudita~Satria Palar, Lavi~Rizki Zuhal, and Koji Shimoyama.
+\newblock Enhancing the explainability of regression-based polynomial chaos
+  expansion by {S}hapley additive explanations.
+\newblock \emph{Reliab. Eng. Syst. Saf.}, 232:\penalty0 109045, 2023.
+\newblock \doi{10.1016/j.ress.2022.109045}.
+
+\bibitem[Lundberg et~al.(2020)Lundberg, Erion, Chen, DeGrave, Prutkin, Nair,
+  et~al.]{lundberg2020}
+Scott~M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan~M. Prutkin,
+  Bala Nair, et~al.
+\newblock From local explanations to global understanding with explainable {AI}
+  for trees.
+\newblock \emph{Nat. Mach. Intell.}, 2:\penalty0 56--67, 2020.
+\newblock \doi{10.1038/s42256-019-0138-9}.
+
+\bibitem[Hooker(2007)]{hooker2007}
+Giles Hooker.
+\newblock Generalized functional {ANOVA} diagnostics for high-dimensional
+  functions of dependent variables.
+\newblock \emph{J. Comput. Graph. Stat.}, 16\penalty0 (3):\penalty0 709--732,
+  2007.
+\newblock \doi{10.1198/106186007X237892}.
+
+\bibitem[Chastaing et~al.(2012)Chastaing, Gamboa, and Prieur]{chastaing2012}
+Ga\"elle Chastaing, Fabrice Gamboa, and Cl\'ementine Prieur.
+\newblock Generalized {H}oeffding--{S}obol decomposition for dependent
+  variables -- application to sensitivity analysis.
+\newblock \emph{Electron. J. Stat.}, 6:\penalty0 2420--2448, 2012.
+\newblock \doi{10.1214/12-EJS749}.
+
+\bibitem[Li et~al.(2010)Li, Rabitz, Yelvington, Oluwole, Bacon, Kolb, and
+  Schoendorf]{li2010}
+Genyuan Li, Herschel Rabitz, Paul~E. Yelvington, Oluwayemisi~O. Oluwole, Fred
+  Bacon, Charles~E. Kolb, and Jacqueline Schoendorf.
+\newblock Global sensitivity analysis for systems with independent and/or
+  correlated inputs.
+\newblock \emph{J. Phys. Chem. A}, 114:\penalty0 6022--6032, 2010.
+\newblock \doi{10.1021/jp9096919}.
+
+\bibitem[Mara and Becker(2021)]{mara2021}
+Thierry~A. Mara and William~E. Becker.
+\newblock Polynomial chaos expansion for sensitivity analysis of model output
+  with dependent inputs.
+\newblock \emph{Reliab. Eng. Syst. Saf.}, 214:\penalty0 107795, 2021.
+\newblock \doi{10.1016/j.ress.2021.107795}.
+
+\bibitem[Song et~al.(2016)Song, Nelson, and Staum]{song2016}
+Eunhye Song, Barry~L. Nelson, and Jeremy Staum.
+\newblock Shapley effects for global sensitivity analysis: Theory and
+  computation.
+\newblock \emph{SIAM/ASA J. Uncertain. Quantif.}, 4:\penalty0 1060--1083, 2016.
+\newblock \doi{10.1137/15M1048070}.
+
+\bibitem[Iooss and Prieur(2019)]{iooss2019}
+Bertrand Iooss and Cl\'ementine Prieur.
+\newblock Shapley effects for sensitivity analysis with correlated inputs:
+  Comparisons with {S}obol' indices, numerical estimation and applications.
+\newblock \emph{Int. J. Uncertain. Quantif.}, 9\penalty0 (5):\penalty0
+  493--514, 2019.
+\newblock \doi{10.1615/Int.J.UncertaintyQuantification.2019028372}.
+
+\bibitem[Aas et~al.(2021)Aas, Jullum, and L{\o}land]{aas2021}
+Kjersti Aas, Martin Jullum, and Anders L{\o}land.
+\newblock Explaining individual predictions when features are dependent: More
+  accurate approximations to {S}hapley values.
+\newblock \emph{Artif. Intell.}, 298:\penalty0 103502, 2021.
+\newblock \doi{10.1016/j.artint.2021.103502}.
+
+\bibitem[Hooker et~al.(2021)Hooker, Mentch, and Zhou]{hooker2021}
+Giles Hooker, Lucas Mentch, and Siyu Zhou.
+\newblock Unrestricted permutation forces extrapolation: Variable importance
+  requires at least one more model, or there is no free variable importance.
+\newblock \emph{Stat. Comput.}, 31:\penalty0 82, 2021.
+\newblock \doi{10.1007/s11222-021-10057-z}.
+
+\bibitem[Apley and Zhu(2020)]{apley2020}
+Daniel~W. Apley and Jingyu Zhu.
+\newblock Visualizing the effects of predictor variables in black box
+  supervised learning models.
+\newblock \emph{J. R. Stat. Soc. B}, 82:\penalty0 1059--1086, 2020.
+\newblock \doi{10.1111/rssb.12377}.
+
+\bibitem[Razavi et~al.(2021)Razavi, Jakeman, Saltelli, Prieur, Iooss,
+  Borgonovo, et~al.]{razavi2021}
+Saman Razavi, Anthony Jakeman, Andrea Saltelli, Cl\'ementine Prieur, Bertrand
+  Iooss, Emanuele Borgonovo, et~al.
+\newblock The future of sensitivity analysis: An essential discipline for
+  systems modeling and policy support.
+\newblock \emph{Environ. Model. Softw.}, 137:\penalty0 104954, 2021.
+\newblock \doi{10.1016/j.envsoft.2020.104954}.
+
+\bibitem[Nauta et~al.(2023)Nauta, Trienes, Pathak, Nguyen, Peters, Schmitt,
+  et~al.]{nauta2023}
+Meike Nauta, Jan Trienes, Shreyasi Pathak, Elisa Nguyen, Michelle Peters,
+  Yasmin Schmitt, et~al.
+\newblock From anecdotal evidence to quantitative evaluation methods: A
+  systematic review on evaluating explainable {AI}.
+\newblock \emph{ACM Comput. Surv.}, 55\penalty0 (13s):\penalty0 1--42, 2023.
+\newblock \doi{10.1145/3583558}.
+
+\bibitem[Krishna et~al.(2024)Krishna, Han, Gu, Wu, Jabbari, and
+  Lakkaraju]{krishna2024}
+Satyapriya Krishna, Tessa Han, Alex Gu, Steven Wu, Shahin Jabbari, and
+  Himabindu Lakkaraju.
+\newblock The disagreement problem in explainable machine learning: A
+  practitioner's perspective.
+\newblock \emph{Trans. Mach. Learn. Res.}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=jESY2WTZCe}.
+
+\bibitem[Slack et~al.(2020)Slack, Hilgard, Jia, Singh, and
+  Lakkaraju]{slack2020}
+Dylan Slack, Sophie Hilgard, Emily Jia, Sameer Singh, and Himabindu Lakkaraju.
+\newblock Fooling {LIME} and {SHAP}: Adversarial attacks on post hoc
+  explanation methods.
+\newblock In \emph{Proc. AAAI/ACM Conf. AI, Ethics, and Society}, pages
+  180--186, 2020.
+\newblock \doi{10.1145/3375627.3375830}.
+
+\bibitem[Molnar et~al.(2022)Molnar, K\"onig, Herbinger, Freiesleben, Dandl,
+  Scholbeck, et~al.]{molnar2022}
+Christoph Molnar, Gunnar K\"onig, Julia Herbinger, Timo Freiesleben, Susanne
+  Dandl, Christian~A. Scholbeck, et~al.
+\newblock General pitfalls of model-agnostic interpretation methods for machine
+  learning models.
+\newblock In \emph{xxAI -- Beyond Explainable AI}, volume 13200 of \emph{LNCS},
+  pages 39--68. Springer, 2022.
+\newblock \doi{10.1007/978-3-031-04083-2_4}.
+
+\bibitem[Bock et~al.(2004)Bock, Chilingarian, Gaug, Hakl, Hengstebeck,
+  Ji\v{r}ina, et~al.]{bock2004}
+R.~K. Bock, A.~Chilingarian, M.~Gaug, F.~Hakl, T.~Hengstebeck, M.~Ji\v{r}ina,
+  et~al.
+\newblock Methods for multidimensional event classification: A case study using
+  images from a {C}herenkov gamma-ray telescope.
+\newblock \emph{Nucl. Instrum. Methods Phys. Res. A}, 516:\penalty0 511--528,
+  2004.
+\newblock \doi{10.1016/j.nima.2003.08.157}.
+
+\bibitem[Vanschoren et~al.(2014)Vanschoren, van Rijn, Bischl, and
+  Torgo]{vanschoren2014}
+Joaquin Vanschoren, Jan~N. van Rijn, Bernd Bischl, and Luis Torgo.
+\newblock {OpenML}: Networked science in machine learning.
+\newblock \emph{ACM SIGKDD Explor. Newsl.}, 15\penalty0 (2):\penalty0 49--60,
+  2014.
+\newblock \doi{10.1145/2641190.2641198}.
+
+\bibitem[Dietterich et~al.(1997)Dietterich, Lathrop, and
+  Lozano-P\'erez]{dietterich1997}
+Thomas~G. Dietterich, Richard~H. Lathrop, and Tom\'as Lozano-P\'erez.
+\newblock Solving the multiple instance problem with axis-parallel rectangles.
+\newblock \emph{Artif. Intell.}, 89:\penalty0 31--71, 1997.
+\newblock \doi{10.1016/S0004-3702(96)00034-3}.
+
+\bibitem[Chen and Guestrin(2016)]{chen2016}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and
+  Data Mining}, pages 785--794, 2016.
+\newblock \doi{10.1145/2939672.2939785}.
+
+\bibitem[Saltelli et~al.(2010)Saltelli, Annoni, Azzini, Campolongo, Ratto, and
+  Tarantola]{saltelli2010}
+Andrea Saltelli, Paola Annoni, Ivano Azzini, Francesca Campolongo, Marco Ratto,
+  and Stefano Tarantola.
+\newblock Variance based sensitivity analysis of model output. {D}esign and
+  estimator for the total sensitivity index.
+\newblock \emph{Comput. Phys. Commun.}, 181:\penalty0 259--270, 2010.
+\newblock \doi{10.1016/j.cpc.2009.09.018}.
+
+\bibitem[Jansen(1999)]{jansen1999}
+Michiel J.~W. Jansen.
+\newblock Analysis of variance designs for model output.
+\newblock \emph{Comput. Phys. Commun.}, 117:\penalty0 35--43, 1999.
+\newblock \doi{10.1016/S0010-4655(98)00154-4}.
+
+\end{thebibliography}
