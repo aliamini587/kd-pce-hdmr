@@ -1,0 +1,78 @@
+== magic: 5 seeds, n={'fit': 11412, 'val': 3804, 'test': 3804, 'd': 10, 'transfer': 20000}
+  [test] teacher acc ('0.883', '0.005') auc ('0.936', '0.003') majority 0.649
+     pce        R2 ('0.952', '0.002') agree ('0.957', '0.002') kappa ('0.898', '0.004') maeP ('0.050', '0.001') acc ('0.876', '0.003') auc ('0.931', '0.004')
+     ebm        R2 ('0.962', '0.001') agree ('0.962', '0.003') kappa ('0.911', '0.007') maeP ('0.043', '0.001') acc ('0.879', '0.007') auc ('0.930', '0.002')
+     pce_noaug  R2 ('0.946', '0.001') agree ('0.956', '0.003') kappa ('0.895', '0.006') maeP ('0.052', '0.000') acc ('0.876', '0.004') auc ('0.932', '0.004')
+     ebm_noaug  R2 ('0.967', '0.002') agree ('0.965', '0.003') kappa ('0.918', '0.006') maeP ('0.040', '0.001') acc ('0.877', '0.005') auc ('0.930', '0.004')
+  pce: comps 55.0 (1d 10.0, 2d 45.0) basis 384 (loo-choice 380) q2loo 0.927 q2val 0.953 fit 3s
+  ebm: comps 30.0 (1d 10.0, 2d 20.0) fit 107s
+  agreement pce_vs_ebm         spearman=('0.97', '0.02') kendall=('0.89', '0.05') jaccard@3=('0.90', '0.20') jaccard@5=('1.00', '0.00')
+  agreement pce_vs_shap        spearman=('0.95', '0.02') kendall=('0.85', '0.04') jaccard@3=('0.80', '0.24') jaccard@5=('1.00', '0.00')
+  agreement ebm_vs_shap        spearman=('0.98', '0.01') kendall=('0.94', '0.02') jaccard@3=('0.90', '0.20') jaccard@5=('1.00', '0.00')
+  agreement pcecov_vs_shap     spearman=('0.95', '0.02') kendall=('0.86', '0.06') jaccard@3=('0.60', '0.20') jaccard@5=('1.00', '0.00')
+  agreement pcecov_vs_ebmcov   spearman=('0.90', '0.03') kendall=('0.76', '0.04') jaccard@3=('0.90', '0.20') jaccard@5=('0.67', '0.00')
+  PCE sum c^2 / empirical var: ('0.87', '0.03'); correlative |S^b| sum: pce ('0.76', '0.06') ebm ('0.64', '0.01')
+  top-5 SHAP features (seed-avg): ['fAlpha', 'fSize', 'fWidth', 'fLength', 'fConc']
+  stability: pce: spearman=1.00 kendall=1.00 jaccard@3=1.00 jaccard@5=1.00; ebm: spearman=0.99 kendall=0.96 jaccard@3=1.00 jaccard@5=1.00
+  deletion pce    k=[1, 2, 3, 5, 7, 10] dlogit=[1.826, 2.866, 2.881, 3.346, 3.418, 3.516] flips=[0.234, 0.387, 0.418, 0.452, 0.448, 0.423]
+  deletion ebm    k=[1, 2, 3, 5, 7, 10] dlogit=[1.826, 2.552, 2.881, 3.346, 3.418, 3.516] flips=[0.234, 0.358, 0.418, 0.452, 0.448, 0.423]
+  deletion shap   k=[1, 2, 3, 5, 7, 10] dlogit=[1.826, 2.552, 2.881, 3.346, 3.418, 3.516] flips=[0.234, 0.358, 0.418, 0.452, 0.448, 0.423]
+  deletion random k=[1, 2, 3, 5, 7, 10] dlogit=[0.942, 1.481, 1.835, 2.695, 2.991, 3.524] flips=[0.11, 0.186, 0.227, 0.358, 0.395, 0.421]
+  interactions: pce_vs_shap {'spearman': 0.9198945981554676, 'kendall': 0.7434343434343434, 'jaccard@5': 0.42857142857142855, 'jaccard@10': 0.6666666666666666} ebm_vs_shap {'spearman': 0.7333388507617126, 'kendall': 0.6049616738671897, 'jaccard@5': 0.6666666666666666, 'jaccard@10': 0.6666666666666666} pce_vs_ebm {'spearman': 0.6731318324240626, 'kendall': 0.5759235135215646, 'jaccard@5': 0.42857142857142855, 'jaccard@10': 0.6666666666666666}
+    top5 shap: ['fWidthxfSize', 'fLengthxfAlpha', 'fLengthxfM3Long', 'fAlphaxfDist', 'fConcxfConc1']
+    top5 pce: ['fWidthxfSize', 'fWidthxfAlpha', 'fAlphaxfDist', 'fLengthxfAlpha', 'fLengthxfSize']
+    top5 ebm: ['fLengthxfAlpha', 'fWidthxfSize', 'fAlphaxfDist', 'fLengthxfM3Long', 'fM3LongxfAlpha']
+  dependence reference_vs_mc: {'shap': 0.939, 'ebm': 0.964, 'shap_interventional': 0.879}
+    q=0.0: k=325 R2real=0.937 R2ind=-1.189 c2/var_real=2.10 c2/var_ind=1.03 vsMC={'spearman': 0.58, 'kendall': 0.42, 'jaccard@3': 0.2, 'jaccard@5': 0.67} maeT=0.0816 maeF=0.0512 vsSHAP=0.60
+    q=0.2: k=345 R2real=0.945 R2ind=0.885 c2/var_real=0.91 c2/var_ind=0.99 vsMC={'spearman': 0.99, 'kendall': 0.96, 'jaccard@3': 1.0, 'jaccard@5': 1.0} maeT=0.0058 maeF=0.0110 vsSHAP=0.96
+    q=0.5: k=320 R2real=0.911 R2ind=0.918 c2/var_real=0.95 c2/var_ind=0.98 vsMC={'spearman': 0.99, 'kendall': 0.96, 'jaccard@3': 1.0, 'jaccard@5': 1.0} maeT=0.0074 maeF=0.0098 vsSHAP=0.90
+    q=1.0: k=390 R2real=0.841 R2ind=0.923 c2/var_real=1.07 c2/var_ind=0.99 vsMC={'spearman': 0.99, 'kendall': 0.96, 'jaccard@3': 1.0, 'jaccard@5': 1.0} maeT=0.0084 maeF=0.0093 vsSHAP=0.90
+  tradeoff pce o1 d5 cand=50 k_val=45: 1:0.401 3:0.592 6:0.745 9:0.808 10:0.810
+  tradeoff pce o2 d3 cand=165 k_val=100: 1:0.401 7:0.724 35:0.904 47:0.919 55:0.920
+  tradeoff pce o2 d5 cand=500 k_val=375: 1:0.401 9:0.737 38:0.923 48:0.943 55:0.951
+  tradeoff pce o3 d5 cand=1700 k_val=215: 1:0.401 18:0.826 69:0.903 99:0.923 119:0.931
+  tradeoff ebm: (1f,0i,1c):0.403 (2f,0i,2c):0.502 (3f,0i,3c):0.729 (5f,0i,5c):0.804 (7f,0i,7c):0.820 (10f,0i,10c):0.831 (10f,5i,15c):0.921 (10f,10i,20c):0.939 (10f,20i,30c):0.960 (10f,45i,55c):0.977
+== musk: 5 seeds, n={'fit': 3172, 'val': 1317, 'test_ood': 1316, 'test_id': 793, 'd': 166, 'transfer': 20000}
+  [test_id] teacher acc ('0.971', '0.009') auc ('0.999', '0.001') majority 0.835
+     pce        R2 ('0.925', '0.007') agree ('0.979', '0.009') kappa ('0.909', '0.041') maeP ('0.031', '0.001') acc ('0.951', '0.007') auc ('0.985', '0.003')
+     ebm        R2 ('0.965', '0.003') agree ('0.992', '0.003') kappa ('0.968', '0.014') maeP ('0.019', '0.001') acc ('0.967', '0.007') auc ('0.997', '0.001')
+     pce_noaug  R2 ('0.855', '0.055') agree ('0.970', '0.017') kappa ('0.869', '0.073') maeP ('0.042', '0.013') acc ('0.946', '0.016') auc ('0.974', '0.012')
+     ebm_noaug  R2 ('0.977', '0.007') agree ('0.992', '0.006') kappa ('0.965', '0.027') maeP ('0.011', '0.001') acc ('0.974', '0.008') auc ('0.999', '0.001')
+  [test_ood] teacher acc ('0.894', '0.007') auc ('0.892', '0.021') majority 0.848
+     pce        R2 ('0.880', '0.037') agree ('0.990', '0.004') kappa ('0.895', '0.045') maeP ('0.021', '0.004') acc ('0.887', '0.006') auc ('0.931', '0.009')
+     ebm        R2 ('0.919', '0.012') agree ('0.996', '0.002') kappa ('0.964', '0.020') maeP ('0.016', '0.000') acc ('0.895', '0.007') auc ('0.961', '0.006')
+     pce_noaug  R2 ('0.648', '0.074') agree ('0.976', '0.007') kappa ('0.754', '0.077') maeP ('0.038', '0.007') acc ('0.883', '0.009') auc ('0.872', '0.023')
+     ebm_noaug  R2 ('0.705', '0.061') agree ('0.983', '0.004') kappa ('0.846', '0.027') maeP ('0.031', '0.002') acc ('0.904', '0.009') auc ('0.972', '0.004')
+  pce: comps 248.2 (1d 90.0, 2d 158.2) basis 339 (loo-choice 392) q2loo 0.890 q2val 0.813 fit 32s
+  ebm: comps 186.0 (1d 166.0, 2d 20.0) fit 109s
+  agreement pce_vs_ebm         spearman=('0.50', '0.04') kendall=('0.38', '0.03') jaccard@10=('0.71', '0.18') jaccard@20=('0.60', '0.06')
+  agreement pce_vs_shap        spearman=('0.45', '0.02') kendall=('0.34', '0.02') jaccard@10=('0.60', '0.13') jaccard@20=('0.48', '0.03')
+  agreement ebm_vs_shap        spearman=('0.78', '0.04') kendall=('0.60', '0.04') jaccard@10=('0.62', '0.11') jaccard@20=('0.71', '0.07')
+  agreement pcecov_vs_shap     spearman=('0.43', '0.06') kendall=('0.32', '0.05') jaccard@10=('0.57', '0.13') jaccard@20=('0.51', '0.08')
+  agreement pcecov_vs_ebmcov   spearman=('0.46', '0.07') kendall=('0.35', '0.06') jaccard@10=('0.74', '0.16') jaccard@20=('0.53', '0.07')
+  PCE sum c^2 / empirical var: ('0.26', '0.04'); correlative |S^b| sum: pce ('1.03', '0.05') ebm ('0.93', '0.02')
+  top-5 SHAP features (seed-avg): ['f163', 'f105', 'f132', 'f9', 'f36']
+  stability: pce: spearman=0.84 kendall=0.74 jaccard@10=0.89 jaccard@20=0.85; ebm: spearman=0.93 kendall=0.78 jaccard@10=0.85 jaccard@20=0.85
+  deletion pce    k=[1, 2, 5, 10, 20, 40, 80] dlogit=[0.146, 0.222, 0.361, 0.601, 0.673, 0.727, 0.737] flips=[0.003, 0.024, 0.032, 0.039, 0.042, 0.051, 0.075]
+  deletion ebm    k=[1, 2, 5, 10, 20, 40, 80] dlogit=[0.146, 0.198, 0.354, 0.601, 0.68, 0.756, 0.746] flips=[0.003, 0.005, 0.035, 0.039, 0.046, 0.073, 0.076]
+  deletion shap   k=[1, 2, 5, 10, 20, 40, 80] dlogit=[0.146, 0.211, 0.377, 0.583, 0.722, 0.765, 0.789] flips=[0.003, 0.016, 0.036, 0.041, 0.056, 0.075, 0.078]
+  deletion random k=[1, 2, 5, 10, 20, 40, 80] dlogit=[0.013, 0.03, 0.083, 0.147, 0.209, 0.346, 0.54] flips=[0.0, 0.0, 0.001, 0.003, 0.006, 0.017, 0.039]
+  dependence reference_vs_mc: {'shap': 0.908, 'ebm': 0.74, 'shap_interventional': 0.923}
+    q=0.0: k=120 R2real=0.799 R2ind=-3.532 c2/var_real=0.74 c2/var_ind=1.00 vsMC={'spearman': 0.24, 'kendall': 0.19, 'jaccard@10': 0.18, 'jaccard@20': 0.25} maeT=0.0112 maeF=0.0083 vsSHAP=0.27
+    q=0.2: k=385 R2real=0.850 R2ind=0.082 c2/var_real=0.29 c2/var_ind=1.01 vsMC={'spearman': 0.4, 'kendall': 0.3, 'jaccard@10': 0.82, 'jaccard@20': 0.54} maeT=0.0038 maeF=0.0050 vsSHAP=0.41
+    q=0.5: k=325 R2real=0.717 R2ind=0.566 c2/var_real=0.33 c2/var_ind=1.01 vsMC={'spearman': 0.7, 'kendall': 0.56, 'jaccard@10': 1.0, 'jaccard@20': 0.82} maeT=0.0019 maeF=0.0041 vsSHAP=0.67
+    q=1.0: k=400 R2real=0.539 R2ind=0.698 c2/var_real=0.45 c2/var_ind=1.00 vsMC={'spearman': 0.82, 'kendall': 0.67, 'jaccard@10': 1.0, 'jaccard@20': 0.9} maeT=0.0021 maeF=0.0044 vsSHAP=0.78
+  tradeoff pce o1 d5 cand=830 k_val=395: 1:-0.110 56:0.697 111:0.707 137:0.764 156:0.797
+  tradeoff pce o2 d3 cand=1803 k_val=385: 1:-0.110 66:0.733 158:0.859 245:0.865 300:0.885
+  tradeoff pce o2 d5 cand=5180 k_val=390: 1:-0.110 62:0.726 147:0.844 222:0.858 284:0.868
+  tradeoff ebm: (5f,0i,5c):0.664 (10f,0i,10c):0.786 (20f,0i,20c):0.870 (40f,0i,40c):0.911 (80f,0i,80c):0.926 (166f,0i,166c):0.910 (166f,10i,176c):0.915 (166f,20i,186c):0.916
+== extra magic: 5 seeds; MLP teacher acc ('0.874', '0.004') auc ('0.928', '0.006') alpha [0.1, 0.1, 0.001, 0.001, 0.001]
+  pce: XGB R2 ('0.952', '0.002') kappa ('0.898', '0.004') | MLP R2 ('0.959', '0.005') agree ('0.963', '0.006') kappa ('0.912', '0.012') | acc/auc from XGB ('0.876', '0.003') ('0.931', '0.004') from MLP ('0.869', '0.005') ('0.923', '0.004') labels ('0.879', '0.003') ('0.931', '0.004') | label-trained agreement with XGB ('0.947', '0.002') kappa ('0.875', '0.005')
+     pce-label basis 313 comps 55; mlp-pce comps 55
+  ebm: XGB R2 ('0.962', '0.001') kappa ('0.911', '0.007') | MLP R2 ('0.955', '0.009') agree ('0.962', '0.003') kappa ('0.908', '0.005') | acc/auc from XGB ('0.879', '0.007') ('0.930', '0.002') from MLP ('0.869', '0.003') ('0.924', '0.005') labels ('0.878', '0.005') ('0.931', '0.003') | label-trained agreement with XGB ('0.961', '0.003') kappa ('0.908', '0.006')
+== extra musk: 5 seeds; MLP teacher acc ('0.916', '0.007') auc ('0.937', '0.024') alpha [1.0, 1.0, 1.0, 1.0, 1.0]
+  pce: XGB R2 ('0.880', '0.037') kappa ('0.895', '0.045') | MLP R2 ('0.759', '0.042') agree ('0.975', '0.008') kappa ('0.820', '0.067') | acc/auc from XGB ('0.887', '0.006') ('0.931', '0.009') from MLP ('0.904', '0.011') ('0.902', '0.018') labels ('0.893', '0.011') ('0.818', '0.044') | label-trained agreement with XGB ('0.974', '0.006') kappa ('0.750', '0.051')
+     pce-label basis 12 comps 11; mlp-pce comps 209
+     seen molecules, MLP teacher: R2 ('0.889', '0.060') kappa ('0.877', '0.031')
+  ebm: XGB R2 ('0.919', '0.012') kappa ('0.964', '0.020') | MLP R2 ('0.842', '0.032') agree ('0.989', '0.004') kappa ('0.928', '0.031') | acc/auc from XGB ('0.895', '0.007') ('0.961', '0.006') from MLP ('0.924', '0.004') ('0.967', '0.008') labels ('0.917', '0.005') ('0.986', '0.003') | label-trained agreement with XGB ('0.960', '0.008') kappa ('0.693', '0.066')
+     seen molecules, MLP teacher: R2 ('0.962', '0.005') kappa ('0.940', '0.020')
