@@ -1,8 +1,8 @@
 # Distilling a black-box classifier into analytically decomposable students
 
-Code for the MSc candidate research assignment *"Knowledge Distillation into Analytically
-Decomposable Students: Explainable AI via Polynomial Chaos Expansion and HDMR"*
-(TÜBİTAK 1001 project, PI: Assoc. Prof. Dr. Gülşen Taşkın, ITU).
+Code, raw results and report source for *"Distilling a Black-Box Classifier into Analytically
+Decomposable Students: Sparse PCE-HDMR versus Explainable Boosting Machines"*
+([report/Amini_Ali.pdf](report/Amini_Ali.pdf)).
 
 A frozen XGBoost teacher is distilled, on its logit, into two transparent students:
 
@@ -63,7 +63,7 @@ The report is built with `cd report && sh build.sh` (it reads `../figures` and `
 
 ## Use of AI tools
 
-This assignment was carried out with substantial assistance from an AI assistant (Anthropic Claude):
+This work was carried out with substantial assistance from an AI assistant (Anthropic Claude):
 it was used to implement and run the code, to search and cross-check the literature, and to draft the
 report. The author directed the work, decided on the datasets, methods and experiments, reviewed the
 results and the text, and takes full responsibility for the content.
