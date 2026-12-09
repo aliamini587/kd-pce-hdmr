@@ -40,7 +40,7 @@ Both scripts are resumable: a finished `(dataset, seed)` pair is skipped when th
 run again. The full protocol takes about 1.5 hours (plus 20 minutes for the controls) on a 2-core
 workstation and about 4-5 hours on a free Google Colab CPU; `notebooks/reproduce_colab.ipynb` runs the same two commands on Colab.
 
-The report is built with `cd report && ./build.sh` (it reads `../figures` and `../tables`).
+The report is built with `cd report && sh build.sh` (it reads `../figures` and `../tables`).
 
 ### What is computed
 
